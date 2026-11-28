@@ -1,0 +1,38 @@
+{
+  "name": "ai-devflow",
+  "version": "1.0.0",
+  "description": "AI-driven SDLC platform: agents, workflows, guardrails, quality gates and evaluation across projects",
+  "scripts": {
+    "start": "node src/server.ts",
+    "demo:setup": "sh scripts/demo-setup.sh",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alirezasa/AI-DevFlow.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/alirezasa/AI-DevFlow/issues"
+  },
+  "homepage": "https://github.com/alirezasa/AI-DevFlow#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "openai": "^7.65.0",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}
