@@ -1,0 +1,30 @@
+project_name: sample-cart-service
+language: typescript
+framework: none
+repository: ""            # set to https://github.com/<owner>/<repo> + GITHUB_TOKEN to open real PRs
+build_command: node -e "import('./src/index.ts')"
+test_command: node --test "test/**/*.test.ts"
+lint_command: node scripts/lint.mjs
+
+architecture_rules:
+  - Domain logic lives in src/ as pure functions; no I/O inside src/cart.ts
+  - Money is handled in integer cents, never floating point
+  - Every exported function must be covered by tests in test/
+security_rules:
+  - Never log or hardcode secrets
+  - Validate all external input and throw typed errors for invalid values
+
+project_context:
+  summary: A tiny shopping-cart domain library used to demo AI DevFlow.
+  docs: [README.md, docs/conventions.md]
+
+workflow_settings:
+  max_retries: 2
+  require_plan_approval: true
+  allowed_paths: ["src/**", "test/**"]
+  command_timeout_sec: 60
+
+llm:
+  default: { provider: mock, model: mock-1 }
+  # agents:
+  #   CodingAgent: { provider: claude, model: claude-opus-5-5, fallback: [openai/gpt-5] }

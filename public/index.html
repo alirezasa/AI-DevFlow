@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI DevFlow</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --text:#1c2230; --muted:#667085; --line:#e4e7ec; --accent:#3b5bdb; --ok:#2f9e44; --warn:#e8590c; --bad:#c92a2a; --code:#f1f3f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --panel:#171a21; --text:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a; --accent:#748ffc; --code:#1f232c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:24px; padding:12px 24px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  nav button { background:none; border:0; padding:6px 10px; color:var(--muted); cursor:pointer; font:inherit; border-radius:6px; }
+  nav button.active { color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); font-weight:600; }
+  main { max-width:1200px; margin:0 auto; padding:20px 16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 12px; } .card h3 { font-size:13px; margin:14px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:500; font-size:12px; }
+  tr.click { cursor:pointer; } tr.click:hover { background:var(--code); }
+  input,select,textarea { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:7px 9px; width:100%; }
+  textarea { min-height:80px; resize:vertical; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
+  button.btn { font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--text); padding:7px 14px; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; } button.danger { color:var(--bad); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; } .row > * { flex:1; min-width:180px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--code); white-space:nowrap; }
+  .s-completed,.pass { color:var(--ok); } .s-failed,.s-rejected,.fail { color:var(--bad); } .s-waiting_approval,.s-needs_human { color:var(--warn); } .s-running { color:var(--accent); }
+  .timeline { display:flex; flex-wrap:wrap; gap:6px; } .timeline span { padding:3px 9px; border-radius:12px; font-size:12px; background:var(--code); color:var(--muted); }
+  .timeline span.done { color:var(--ok); } .timeline span.now { background:var(--accent); color:#fff; }
+  pre { background:var(--code); padding:10px; border-radius:6px; overflow:auto; max-height:420px; font-size:12px; margin:0; white-space:pre-wrap; word-break:break-word; }
+  .diff .add { color:var(--ok); } .diff .del { color:var(--bad); } .diff .hunk { color:var(--accent); }
+  .muted { color:var(--muted); } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .stat { background:var(--code); border-radius:8px; padding:10px; } .stat b { display:block; font-size:20px; } .stat span { font-size:12px; color:var(--muted); }
+  .approval { border:2px solid var(--warn); }
+  .err { color:var(--bad); white-space:pre-wrap; } .hidden { display:none; }
+  .log-warn { color:var(--warn); } .log-error { color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚙️ AI DevFlow</h1>
+  <nav id="nav">
+    <button data-view="runs" class="active">Workflows</button>
+    <button data-view="projects">Projects</button>
+    <button data-view="providers">AI Providers</button>
+    <button data-view="evaluation">Evaluation</button>
+  </nav>
+  <span class="muted" id="meta" style="margin-left:auto"></span>
+</header>
+<main id="app"></main>
+<script src="app.js"></script>
+</body>
+</html>
