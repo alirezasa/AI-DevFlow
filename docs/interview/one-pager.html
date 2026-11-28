@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI DevFlow — One Pager</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #141a26; --muted: #5b6475; --line: #dde2ea; --soft: #f4f6f9;
+    --accent: #3451c6; --accent-soft: #eaeefc; --human: #b45309; --human-soft: #fdf1e3;
+    --ok: #237a3b; --ok-soft: #e7f4ea; --bad: #b42318;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { width: 210mm; height: 297mm; padding: 11mm 12mm 9mm; font: 7.9pt/1.36 "Inter", "DejaVu Sans", sans-serif; color: var(--ink); overflow: hidden; }
+  h1 { font: 800 22pt/1 "Inter Display", "Inter", sans-serif; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  h2 { font: 700 7.4pt/1 "Inter", sans-serif; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 2.2mm; }
+  .tagline { font-size: 9.8pt; line-height: 1.35; margin-top: 2mm; max-width: 150mm; }
+  .meta { color: var(--muted); font-size: 7.6pt; margin-top: 1.6mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 2.4mm; }
+  .nums { display: grid; grid-template-columns: repeat(3, 15mm); gap: 1.6mm; text-align: center; }
+  .nums div { background: var(--soft); border-radius: 1.6mm; padding: 1.4mm 0 1.2mm; }
+  .nums b { display: block; font: 800 12pt/1.05 "Inter Display", sans-serif; color: var(--accent); }
+  .nums span { font-size: 5.8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  section { margin-top: 4.6mm; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 2mm; padding: 2.2mm 3mm; }
+  .card.problem { border-left: 3px solid var(--bad); }
+  .card.approach { border-left: 3px solid var(--ok); }
+  .card h3 { font-size: 8.6pt; font-weight: 700; margin-bottom: 1mm; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 3mm; margin-bottom: 0.5mm; }
+  li::before { content: ""; position: absolute; left: 0; top: 1.4mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--accent); }
+  .diagram { border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 2mm 1mm; background: linear-gradient(#fff, #fbfcfe); }
+  .legend { display: flex; gap: 4mm; justify-content: center; font-size: 6.8pt; color: var(--muted); margin-top: 0.6mm; }
+  .legend i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: .6mm; vertical-align: -0.4mm; margin-right: 1mm; border: 1px solid; }
+  code { font: 7.4pt "DejaVu Sans Mono", monospace; background: var(--soft); padding: 0 .8mm; border-radius: .6mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.8pt; }
+  td { padding: 0.6mm 1.4mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); width: 52%; }
+  tr:last-child td { border-bottom: 0; }
+  .proof { background: var(--ink); color: #fff; border-radius: 2mm; padding: 2.4mm 3.4mm; }
+  .proof h2 { color: #9fb3ff; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1mm 1.2mm; font-size: 7.6pt; }
+  .flow span { background: rgba(255,255,255,.1); border-radius: 1mm; padding: .5mm 1.6mm; }
+  .flow .x { background: rgba(240,80,80,.28); } .flow .ok { background: rgba(60,190,110,.3); } .flow .h { background: rgba(240,160,60,.32); }
+  .flow em { font-style: normal; color: #8b95a8; }
+  footer { position: absolute; bottom: 7mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; color: var(--muted); font-size: 6.8pt; border-top: 1px solid var(--line); padding-top: 1.6mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>AI <span>DevFlow</span></h1>
+    <p class="tagline">An AI-driven SDLC platform where autonomous agents <b>plan, code, test and debug</b>, and <b>engineering controls decide what ships</b>.</p>
+    <p class="meta">TypeScript · Node.js 22 · Claude / OpenAI / any compatible model · github.com/alirezasa/AI-DevFlow</p>
+  </div>
+  <div class="nums">
+    <div><b>6</b><span>Agents</span></div>
+    <div><b>2</b><span>Human gates</span></div>
+    <div><b>4</b><span>Provider types</span></div>
+    <div><b>12</b><span>Stages</span></div>
+    <div><b>33</b><span>Tests</span></div>
+    <div><b>7</b><span>ADRs</span></div>
+  </div>
+</header>
+
+<section class="cols2">
+  <div class="card problem">
+    <h3>The problem</h3>
+    AI coding tools generate code fast, but the output is <b>unverified</b>, blind to the project's context, <b>unsafe</b> around secrets and files, and its quality is <b>never measured</b>.
+  </div>
+  <div class="card approach">
+    <h3>The approach</h3>
+    Wrap models in an engineering process: structured agents, isolated execution, automated quality gates, <b>humans at decision points</b>, and <b>metrics on every run</b>.
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="diagram">
+  <svg viewBox="0 0 750 262" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, DejaVu Sans, sans-serif">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker>
+      <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+      <g id="lock"><rect x="-4.5" y="-1" width="9" height="7" rx="1.2" fill="#b45309"/><path d="M-2.8,-1 v-2.2 a2.8,2.8 0 0 1 5.6,0 v2.2" fill="none" stroke="#b45309" stroke-width="1.5"/></g>
+    </defs>
+
+    <!-- top layer -->
+    <rect x="20" y="6" width="345" height="34" rx="6" fill="#f4f6f9" stroke="#dde2ea"/>
+    <text x="34" y="20" font-size="10.5" font-weight="700" fill="#141a26">Context Manager</text>
+    <text x="34" y="33" font-size="8.6" fill="#5b6475">ai-devflow.yaml per repo: rules, docs, commands, file tree</text>
+    <rect x="385" y="6" width="345" height="34" rx="6" fill="#f4f6f9" stroke="#dde2ea"/>
+    <text x="399" y="20" font-size="10.5" font-weight="700" fill="#141a26">LLM Provider Registry</text>
+    <text x="399" y="33" font-size="8.6" fill="#5b6475">Claude · OpenAI · any compatible API · per-agent choice + fallback</text>
+    <path d="M192,40 v14 M557,40 v14" stroke="#c3cad6" stroke-dasharray="3 3"/>
+
+    <!-- row 1 (left → right) -->
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="20" y="58" width="118" height="44" rx="7" fill="#fff" stroke="#9aa3b2"/>
+      <text x="79" y="77" font-weight="700" fill="#141a26">Feature request</text><text x="79" y="91" font-size="8.4" fill="#5b6475">natural language</text>
+
+      <rect x="168" y="58" width="118" height="44" rx="7" fill="#eaeefc" stroke="#3451c6"/>
+      <text x="227" y="77" font-weight="700" fill="#141a26">Requirements</text><text x="227" y="91" font-size="8.4" fill="#3451c6">RequirementAgent</text>
+
+      <rect x="316" y="58" width="118" height="44" rx="7" fill="#eaeefc" stroke="#3451c6"/>
+      <text x="375" y="77" font-weight="700" fill="#141a26">Task plan</text><text x="375" y="91" font-size="8.4" fill="#3451c6">PlanningAgent</text>
+
+      <rect x="464" y="58" width="118" height="44" rx="7" fill="#fdf1e3" stroke="#b45309" stroke-width="1.4"/>
+      <use href="#lock" x="478" y="76"/>
+      <text x="533" y="77" font-weight="700" fill="#141a26">Approve plan</text><text x="529" y="91" font-size="8.4" fill="#b45309">human</text>
+
+      <rect x="612" y="58" width="118" height="44" rx="7" fill="#eaeefc" stroke="#3451c6"/>
+      <text x="671" y="77" font-weight="700" fill="#141a26">Code</text><text x="671" y="91" font-size="8.4" fill="#3451c6">CodingAgent</text>
+    </g>
+    <path d="M138,80 h28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M286,80 h28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M434,80 h28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M582,80 h28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/>
+    <path d="M671,102 v54" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/>
+
+    <!-- row 2 (right → left) -->
+    <g font-size="10.5" text-anchor="middle">
+      <rect x="612" y="158" width="118" height="44" rx="7" fill="#eaeefc" stroke="#3451c6"/>
+      <text x="671" y="177" font-weight="700" fill="#141a26">Test</text><text x="671" y="191" font-size="8.4" fill="#3451c6">TestingAgent · runs suite</text>
+
+      <rect x="464" y="158" width="118" height="44" rx="7" fill="#eaeefc" stroke="#3451c6"/>
+      <text x="523" y="177" font-weight="700" fill="#141a26">Review</text><text x="523" y="191" font-size="8.4" fill="#3451c6">ReviewAgent</text>
+
+      <rect x="316" y="158" width="118" height="44" rx="7" fill="#e7f4ea" stroke="#237a3b" stroke-width="1.4"/>
+      <text x="375" y="177" font-weight="700" fill="#141a26">Quality gate</text><text x="375" y="191" font-size="8.4" fill="#237a3b">build·lint·tests·secrets</text>
+
+      <rect x="168" y="158" width="118" height="44" rx="7" fill="#fdf1e3" stroke="#b45309" stroke-width="1.4"/>
+      <use href="#lock" x="178" y="176"/>
+      <text x="234" y="177" font-weight="700" fill="#141a26">Approve merge</text><text x="230" y="191" font-size="8.4" fill="#b45309">human · mandatory</text>
+
+      <rect x="20" y="158" width="118" height="44" rx="7" fill="#141a26" stroke="#141a26"/>
+      <text x="79" y="177" font-weight="700" fill="#fff">Pull request</text><text x="79" y="191" font-size="8.4" fill="#aab3c5">branch · commit · PR</text>
+    </g>
+    <path d="M612,180 h-28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M464,180 h-28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M316,180 h-28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/><path d="M168,180 h-28" stroke="#5b6475" stroke-width="1.3" marker-end="url(#a)"/>
+    <text x="302" y="174" font-size="8" fill="#237a3b" text-anchor="middle">pass</text>
+
+    <!-- debug loop -->
+    <rect x="410" y="115" width="150" height="30" rx="7" fill="#fff" stroke="#b42318" stroke-dasharray="4 2.5"/>
+    <text x="485" y="128" font-size="10" font-weight="700" fill="#141a26" text-anchor="middle">Debug</text>
+    <text x="485" y="140" font-size="8.2" fill="#b42318" text-anchor="middle">DebugAgent · root cause → fix</text>
+    <path d="M375,158 V130 H408" fill="none" stroke="#b42318" stroke-width="1.3" marker-end="url(#r)"/>
+    <path d="M560,130 H640 V104" fill="none" stroke="#b42318" stroke-width="1.3" marker-end="url(#r)"/>
+    <text x="368" y="127" font-size="8" fill="#b42318" text-anchor="end">fail</text>
+    <text x="600" y="125" font-size="8" fill="#b42318" text-anchor="middle">max 2 retries</text>
+
+    <!-- bottom layer -->
+    <path d="M245,202 v14 M600,202 v14" stroke="#c3cad6" stroke-dasharray="3 3"/>
+    <rect x="20" y="220" width="450" height="36" rx="6" fill="#141a26"/>
+    <text x="34" y="235" font-size="10.5" font-weight="700" fill="#fff">Guardrails &amp; Sandbox</text>
+    <text x="34" y="248" font-size="8.6" fill="#c9d1e0">path policy · no agent shell · secret scan · test-tamper check · isolated clone</text>
+    <rect x="485" y="220" width="245" height="36" rx="6" fill="#3451c6"/>
+    <text x="499" y="235" font-size="10.5" font-weight="700" fill="#fff">Evaluation Engine</text>
+    <text x="499" y="248" font-size="8.6" fill="#dbe2ff">quality · retries · cost per agent × model</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:#eaeefc;border-color:#3451c6"></i>AI agent</span>
+    <span><i style="background:#fdf1e3;border-color:#b45309"></i>Human decision</span>
+    <span><i style="background:#e7f4ea;border-color:#237a3b"></i>Automated verification</span>
+    <span><i style="background:#fff;border-color:#b42318;border-style:dashed"></i>Self-repair loop</span>
+  </div>
+  </div>
+</section>
+
+<section class="cols3">
+  <div>
+    <h2>Guardrails: trust nothing</h2>
+    <ul>
+      <li>Writes only inside allowed paths; <code>.env</code>, <code>.git</code>, keys and CI always denied</li>
+      <li>Agents never run shell; only declared commands</li>
+      <li>Secrets scanned in output and diff, masked in logs</li>
+      <li>Blocks test tampering (deleted tests, <code>.skip</code>, fewer asserts)</li>
+      <li>Isolated clone per run; Docker mode with no network</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Quality gate: all must pass</h2>
+    <ul>
+      <li>build · typecheck · lint · tests exit 0</li>
+      <li>No critical review issue</li>
+      <li>No secrets in the diff</li>
+      <li>No change blocked by guardrails</li>
+      <li>Fail → Debug → fix; after 2 retries → <b>human</b></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Evaluation: measure it</h2>
+    <ul>
+      <li>Requirement accuracy · planning quality</li>
+      <li>Test pass rate · code quality score</li>
+      <li>Security violations · retries · duration</li>
+      <li>Tokens and cost per <b>agent × model</b></li>
+      <li>Model choice becomes an evidence-based decision</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cols2">
+  <div>
+    <h2>Key design decisions</h2>
+    <ul>
+      <li><b>Persisted state machine</b> over LangGraph: deterministic, testable, crash-resumable</li>
+      <li><b>Strict JSON contracts</b> (zod) per agent + auto-repair: explicit, measurable failures</li>
+      <li><b>Providers are data:</b> per-agent model at runtime, fallback chain, encrypted keys</li>
+      <li><b>Merge approval cannot be disabled</b> (schema-enforced)</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Fit to the role</h2>
+    <table>
+      <tr><td>Orchestrate agents across the SDLC</td><td>6 agents, request → PR</td></tr>
+      <tr><td>Business needs → agent tasks</td><td>Requirement + Planning agents</td></tr>
+      <tr><td>Guardrails &amp; evaluation</td><td>Policies, tamper checks, metrics</td></tr>
+      <tr><td>Agents test, debug, validate alone</td><td>Quality gate + debug loop</td></tr>
+      <tr><td>Critical review, not blind trust</td><td>Review agent + human gates</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="proof">
+  <h2>Proof: end-to-end test (runs in CI)</h2>
+  <div class="flow">
+    <span>Feature request</span><em>→</em><span class="h">plan approved</span><em>→</em>
+    <span class="x">agent writes .env: blocked</span><em>→</em><span class="x">float-rounding bug: tests fail</span><em>→</em>
+    <span>DebugAgent: root cause</span><em>→</em><span class="ok">retry passes gate</span><em>→</em><span class="h">merge approved</span><em>→</em><span class="ok">branch delivered, no .env</span>
+  </div>
+</section>
+
+<footer>
+  <span>Stack: TypeScript · Node 22 · zod · Anthropic &amp; OpenAI SDKs · Docker · GitHub Actions</span>
+  <span>Next: tool-use loop · PostgreSQL · auth · staging deploy</span>
+</footer>
+
+</body>
+</html>
